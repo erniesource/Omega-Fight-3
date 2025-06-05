@@ -652,13 +652,13 @@ public class OmegaFight3 extends JPanel implements MouseListener, MouseMotionLis
 
     public static void drawTransition(Graphics2D g2) {
         if (transitiono == FADE_IN) {
-            fade(transitionCounter / FADE_IN_LEN, g2);
+            drawFade(transitionCounter / FADE_IN_LEN, g2);
         }
         else if (transitiono == READY_FADE) {
-            fade(1 - (double) transitionCounter / READY_FADE_LEN, g2);
+            drawFade(1 - (double) transitionCounter / READY_FADE_LEN, g2);
         }
         else if (transitiono == COUNTDOWN) {
-            if (transitionCounter > COUNTDOWN_LEN - FADE_IN_LEN) fade((double) (transitionCounter - (COUNTDOWN_LEN - FADE_IN_LEN)) / FADE_IN_LEN, g2);
+            if (transitionCounter > COUNTDOWN_LEN - FADE_IN_LEN) drawFade((double) (transitionCounter - (COUNTDOWN_LEN - FADE_IN_LEN)) / FADE_IN_LEN, g2);
             if (transitionCounter >= FIGHT_TEXT_LEN) {
                 double progress = Math.log(COUNTDOWN_LEN - transitionCounter + 1) / Math.log(COUNTDOWN_LEN - FIGHT_TEXT_LEN + 1);
                 g2.drawImage(countdownText[READY_TEXT], (int) (SCREEN_SIZE.x / 2 - READY_SIZE.x * progress / 2), (int) (SCREEN_SIZE.y / 2 - READY_SIZE.y * progress / 2),
@@ -696,7 +696,7 @@ public class OmegaFight3 extends JPanel implements MouseListener, MouseMotionLis
                 setOpacity(1, g2);
             }
             else {
-                fade(1 - (double) (transitionCounter) / (GAME_END_LEN - GAME_END_TEXT_TRANSITION_LEN * 2 - GAME_END_TEXT_LEN), g2);
+                drawFade(1 - (double) (transitionCounter) / (GAME_END_LEN - GAME_END_TEXT_TRANSITION_LEN * 2 - GAME_END_TEXT_LEN), g2);
             }
         }
         else if (transitiono == GAME_SET) {
@@ -716,12 +716,12 @@ public class OmegaFight3 extends JPanel implements MouseListener, MouseMotionLis
                 setOpacity(1, g2);
             }
             else {
-                fade(1 - (double) (transitionCounter) / (GAME_END_LEN - GAME_END_TEXT_TRANSITION_LEN * 2 - GAME_END_TEXT_LEN), g2);
+                drawFade(1 - (double) (transitionCounter) / (GAME_END_LEN - GAME_END_TEXT_TRANSITION_LEN * 2 - GAME_END_TEXT_LEN), g2);
             }
         }
     }
 
-    public static void fade(double amt, Graphics g) {
+    public static void drawFade(double amt, Graphics g) {
         g.setColor(new Color(0, 0, 0, (int) (MAX_RGB_VAL * amt)));
         g.fillRect(0, 0, (int) SCREEN_SIZE.x, (int) SCREEN_SIZE.y);
     }
